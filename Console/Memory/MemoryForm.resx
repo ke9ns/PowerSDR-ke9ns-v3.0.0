@@ -134,6 +134,21 @@ Mouse Wheel Click: Send Memory to VFOB (TX VFOB if RX2 ON)
 
 </value>
   </data>
+  <data name="textBox1.Text" xml:space="preserve">
+    <value>Highlight a memory by a single Left Click on a Row.
+You can Drag a file or URL directy onto the highlighted Row to save a Hyperlink.
+NOTE: Drag/Drop will not work if you run PowerSDR in ADMIN mode.
+Right Click on a highlighted Row to go to the Hyperlink or open the File.
+Double Left Click to change the Flex to that Memory Frequency/mode
+From the Panadapter use ALT + M keys to save new Memory Directly from the Pan.
+Spotter can Display all your Memories (in Blue on the Panadapter)</value>
+  </data>
+  <metadata name="openFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>157, 17</value>
+  </metadata>
+  <metadata name="timer1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>297, 17</value>
+  </metadata>
   <data name="MemoryRecordImport.ToolTip" xml:space="preserve">
     <value>Allows you to import and save Radio frequency information (like Repeaters, Satellites, Utilities) into the Memory program of PowerSDR.
 Then go to PowerSDR-&gt;Spotter-&gt;Memories to Pan, to display directly onto the Panadapter 
@@ -164,21 +179,6 @@ RIGHT CLICK mouse on the Memory (Row)
 
 </value>
   </data>
-  <data name="textBox1.Text" xml:space="preserve">
-    <value>Highlight a memory by a single Left Click on a Row.
-You can Drag a file or URL directy onto the highlighted Row to save a Hyperlink.
-NOTE: Drag/Drop will not work if you run PowerSDR in ADMIN mode.
-Right Click on a highlighted Row to go to the Hyperlink or open the File.
-Double Left Click to change the Flex to that Memory Frequency/mode
-From the Panadapter use ALT + M keys to save new Memory Directly from the Pan.
-Spotter can Display all your Memories (in Blue on the Panadapter)</value>
-  </data>
-  <metadata name="openFileDialog1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>157, 17</value>
-  </metadata>
-  <metadata name="timer1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>297, 17</value>
-  </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>47</value>
   </metadata>

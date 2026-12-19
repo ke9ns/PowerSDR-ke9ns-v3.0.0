@@ -77,7 +77,7 @@ namespace PowerSDR
                  string _tune_step, FMTXMode _repeater_mode, double _fm_tx_offset_mhz, bool _ctcss_on, double _ctcss_freq,
                  int _power, int _deviation, bool _split, double _txfreq, Filter _filter, int _filterlow, int _filterhigh,
                  string _comments, AGCMode _agc_mode, int _agc_thresh,
-                 DateTime _StartDate, bool _ScheduleOn, int _Duration, bool _Repeating, bool _Recording, bool _Repeatingm, int _Extra) // string _StartTime, 
+                 DateTime _StartDate, bool _ScheduleOn, int _Duration, bool _Repeating, bool _Recording, bool _Repeatingm, bool _RepeatingD, int _Extra) // string _StartTime, 
         {
             group = _group;
             rx_freq = _rxfreq;
@@ -106,6 +106,8 @@ namespace PowerSDR
             repeating = _Repeating;// ke9ns add  for scheduled freq change and optional recording
             recording = _Recording;// ke9ns add  for scheduled freq change and optional recording
             repeatingm = _Repeatingm;// ke9ns add  for scheduled freq change and optional recording
+            repeatingD = _RepeatingD;// ke9ns add  for scheduled freq change and optional recording .17
+
             extra = _Extra;// ke9ns add  for scheduled freq change and optional recording
 
 
@@ -144,6 +146,7 @@ namespace PowerSDR
             repeating = rec.repeating;// ke9ns add  for scheduled freq change and optional recording
             recording = rec.recording;// ke9ns add  for scheduled freq change and optional recording
             repeatingm = rec.repeatingm;// ke9ns add  for scheduled freq change and optional recording
+            repeatingD = rec.repeatingD; //.17
             extra = rec.extra;// ke9ns add  for scheduled freq change and optional recording
 
 
@@ -277,6 +280,17 @@ namespace PowerSDR
             }
         }
 
+        private bool repeatingD = false;  // ke9ns add repeat schedule daily .17
+        public bool RepeatingD
+        {
+            get { return repeatingD; }
+            set
+            {
+                repeatingD = value;
+                OnPropertyChanged(this, new PropertyChangedEventArgs("RepeatingD"));
+            }
+        }
+
         //============================================================================
 
 
@@ -293,7 +307,7 @@ namespace PowerSDR
             }
         }
 
-        private bool scan = true;
+        private bool scan = true; // ke9ns: check to include an scanner, uncheck to exclude during a scan
         public bool Scan
         {
             get { return scan; }
@@ -477,7 +491,7 @@ namespace PowerSDR
 
 
 
-        private bool scheduleon = false; // ke9ns add   .155 true = scanner skip this memory        Turn Scedule ON/OFF
+        private bool scheduleon = false; // ke9ns add   .155 
         public bool ScheduleOn
         {
             get { return scheduleon; }

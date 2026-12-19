@@ -4505,7 +4505,7 @@ namespace PowerSDR
                 (int)console.dsp.GetDSPTX(0).TXFMDeviation, console.VFOSplit, console.TXFreq, console.RX1Filter, console.RX1FilterLow,
                 console.RX1FilterHigh, newCh + ":", console.dsp.GetDSPRX(0, 0).RXAGCMode, console.RF,
 
-                 DateTime.Now, false, 0, false, false, false, 0 // ke9ns add for freq scheduler
+                 DateTime.Now, false, 0, false, false, false, false, 0 // ke9ns add for freq scheduler .17
 
                 ));
 

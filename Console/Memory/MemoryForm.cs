@@ -69,6 +69,7 @@ namespace PowerSDR
       <Recording>false</Recording>
       <Repeating>false</Repeating>
       <Repeatingm>false</Repeatingm>
+      <RepeatingD>false</RepeatingD>
       <Comments />
       <Scan>true</Scan>
       <TuneStep>500Hz</TuneStep>
@@ -277,8 +278,8 @@ namespace PowerSDR
             dataGridView1.Columns["StartDate"].HeaderText = "Schedule Start"; // ke9ns add
             dataGridView1.Columns["Repeating"].HeaderText = "Weekly"; // ke9ns add
             dataGridView1.Columns["Repeatingm"].HeaderText = "Monthly"; // ke9ns add
-
-            //    dataGridView1.Columns["ScheduleOn"].HeaderText = "ScheduleON"; // ke9ns add .155
+            dataGridView1.Columns["RepeatingD"].HeaderText = "Daily"; // ke9ns add .17
+            dataGridView1.Columns["ScheduleOn"].HeaderText = "Once"; // ke9ns add .17
 
 
             // set the default display for floating point values
@@ -566,7 +567,7 @@ namespace PowerSDR
                 console.CurrentFMTXMode, console.FMTXOffsetMHz, console.dsp.GetDSPTX(0).CTCSSFlag, console.dsp.GetDSPTX(0).CTCSSFreqHz, console.PWR,
                 (int)console.dsp.GetDSPTX(0).TXFMDeviation, console.VFOSplit, console.TXFreq, console.RX1Filter, console.RX1FilterLow,
                 console.RX1FilterHigh, URLTEXT, console.dsp.GetDSPRX(0, 0).RXAGCMode, console.RF,
-                DateTime.Now, ScheduleOn.Checked, (int)ScheduleDurationTime.Value, ScheduleRepeat.Checked, ScheduleRecord.Checked, ScheduleRepeatm.Checked, (int)ScheduleExtra.Value
+                DateTime.Now, ScheduleOn.Checked, (int)ScheduleDurationTime.Value, ScheduleRepeat.Checked, ScheduleRecord.Checked, ScheduleRepeatm.Checked, ScheduleRepeatD.Checked, (int)ScheduleExtra.Value
 
                 ));
 
@@ -600,8 +601,7 @@ namespace PowerSDR
                    console.CurrentFMTXMode, console.FMTXOffsetMHz, console.dsp.GetDSPTX(0).CTCSSFlag, console.dsp.GetDSPTX(0).CTCSSFreqHz, console.PWR,
                    (int)console.dsp.GetDSPTX(0).TXFMDeviation, console.VFOSplit, console.TXFreq, console.RX1Filter, console.RX1FilterLow,
                    console.RX1FilterHigh, "", console.dsp.GetDSPRX(0, 0).RXAGCMode, console.RF,
-                   DateTime.Now, ScheduleOn.Checked, (int)ScheduleDurationTime.Value, ScheduleRepeat.Checked, ScheduleRecord.Checked, ScheduleRepeatm.Checked, (int)ScheduleExtra.Value
-
+                   DateTime.Now, ScheduleOn.Checked, (int)ScheduleDurationTime.Value, ScheduleRepeat.Checked, ScheduleRecord.Checked, ScheduleRepeatm.Checked, ScheduleRepeatD.Checked, (int)ScheduleExtra.Value //.17
 
                    ));
 
@@ -612,9 +612,7 @@ namespace PowerSDR
                     console.CurrentFMTXMode, console.FMTXOffsetMHz, console.dsp.GetDSPTX(0).CTCSSFlag, console.dsp.GetDSPTX(0).CTCSSFreqHz, console.PWR,
                     (int)console.dsp.GetDSPTX(0).TXFMDeviation, console.VFOSplit, console.TXFreq, console.RX1Filter, console.RX1FilterLow,
                     console.RX1FilterHigh, "", console.dsp.GetDSPRX(0, 0).RXAGCMode, console.RF,
-                     DateTime.Now, ScheduleOn.Checked, (int)ScheduleDurationTime.Value, ScheduleRepeat.Checked, ScheduleRecord.Checked, ScheduleRepeatm.Checked, (int)ScheduleExtra.Value
-
-
+                     DateTime.Now, ScheduleOn.Checked, (int)ScheduleDurationTime.Value, ScheduleRepeat.Checked, ScheduleRecord.Checked, ScheduleRepeatm.Checked, ScheduleRepeatD.Checked, (int)ScheduleExtra.Value
 
                    ));
             }
@@ -856,11 +854,93 @@ namespace PowerSDR
         } // ScheduleDurationTime_ValueChanged
 
 
+
         //===============================================================================
-        // ke9ns add Schedule weekly ON/OFF
+        // ke9ns add Schedule ONE time .17
+        private void ScheduleOn_CheckedChanged(object sender, EventArgs e)
+        {
+
+            if (ScheduleOn.Checked == true)
+            {
+                ScheduleRepeat.Checked = false; //
+                ScheduleRepeatm.Checked = false; // only allow either weekly or monthly
+                ScheduleRepeatD.Checked = false; //
+            }
+            
+            poweroff = 0; // reset flag
+
+            try
+            {
+                dataGridView1["ScheduleOn", RIndex].Value = ScheduleOn.Checked; // ke9ns add put schedule ON/OFF in selected in field box
+             
+
+                if ((ScheduleOn.Checked == false) && (ScheduleRepeat.Checked == false) && (ScheduleRepeatm.Checked == false) && (ScheduleRepeatD.Checked == false))
+                {
+                    if (DurationCount > 1)
+                    {
+                        LASTUTC = UTCNEW;
+                        DurationCount = 1; // to turn things off immediatly if you toggle on/off into off
+
+                    }
+                }
+                LASTUTC = 0; // force a schedule refresh
+                console.MemoryList.Save();
+            }
+            catch (Exception)
+            {
+
+            }
+
+
+        } // ScheduleOn_CheckedChanged
+
+
+        //===============================================================================
+        // ke9ns add Schedule Daily ON/OFF
+        private void ScheduleRepeatD_CheckedChanged(object sender, EventArgs e) //.17 daily schedule
+        {
+            if (ScheduleRepeatD.Checked == true)
+            {
+                ScheduleOn.Checked = false; //.17
+                ScheduleRepeat.Checked = false; //
+                ScheduleRepeatm.Checked = false; // only allow either weekly or monthly
+            }
+
+            poweroff = 0; // reset flag
+
+            try
+            {
+                dataGridView1["RepeatingD", RIndex].Value = ScheduleRepeatD.Checked; // ke9ns: add put schedule start duration in selected in field box
+
+                if ((ScheduleOn.Checked == false) && (ScheduleRepeat.Checked == false) && (ScheduleRepeatm.Checked == false) && (ScheduleRepeatD.Checked == false))
+                {
+                    if (DurationCount > 1)
+                    {
+                        LASTUTC = UTCNEW;
+                        DurationCount = 1; // to turn things off immediatly if you toggle on/off into off
+
+                    }
+                }
+                LASTUTC = 0; // force a schedule refresh
+                console.MemoryList.Save();
+            }
+            catch (Exception)
+            {
+
+            }
+        } // ScheduleRepeatD
+
+
+        //===============================================================================
+        // ke9ns add Schedule Weekly ON/OFF
         private void ScheduleRepeat_CheckedChanged(object sender, EventArgs e)
         {
-            if (ScheduleRepeat.Checked == true) ScheduleRepeatm.Checked = false; // only allow either weekly or monthly
+            if (ScheduleRepeat.Checked == true)
+            {
+                ScheduleRepeatD.Checked = false; //
+                ScheduleRepeatm.Checked = false; // only allow either weekly or monthly
+                ScheduleOn.Checked = false; //.17
+            }
 
             poweroff = 0; // reset flag
 
@@ -868,7 +948,7 @@ namespace PowerSDR
             {
                 dataGridView1["Repeating", RIndex].Value = ScheduleRepeat.Checked; // ke9ns add put schedule start duration in selected in field box
 
-                if ((ScheduleRepeat.Checked == false) && (ScheduleRepeatm.Checked == false))
+                if ((ScheduleOn.Checked == false) && (ScheduleRepeat.Checked == false) && (ScheduleRepeatm.Checked == false) && (ScheduleRepeatD.Checked == false))
                 {
                     if (DurationCount > 1)
                     {
@@ -887,19 +967,25 @@ namespace PowerSDR
         } // ScheduleRepeat_CheckedChanged
 
         //===============================================================================
-        // ke9ns add Schedule monthly ON/OFF
+        // ke9ns add Schedule Monthly ON/OFF
         private void ScheduleRepeatm_CheckedChanged(object sender, EventArgs e)
         {
-            if (ScheduleRepeatm.Checked == true) ScheduleRepeat.Checked = false;    // only allow either weekly or monthly
+            if (ScheduleRepeatm.Checked == true)
+            {
+                ScheduleRepeat.Checked = false;    // only allow either weekly or monthly
+                ScheduleRepeatD.Checked = false;    // .17
+                ScheduleOn.Checked = false; //.17
+
+            }
 
             poweroff = 0; // reset flag
 
             try
             {
 
-                dataGridView1["Repeatingm", RIndex].Value = ScheduleRepeatm.Checked; // ke9ns add put schedule start duration in selected in field box
+                dataGridView1["Repeatingm", RIndex].Value = ScheduleRepeatm.Checked; // ke9ns: add put schedule start duration in selected in field box
 
-                if ((ScheduleRepeat.Checked == false) && (ScheduleRepeatm.Checked == false))
+                if ((ScheduleOn.Checked == false) && (ScheduleRepeat.Checked == false) && (ScheduleRepeatm.Checked == false) && (ScheduleRepeatD.Checked == false))
                 {
                     if (DurationCount > 1)
                     {
@@ -935,48 +1021,7 @@ namespace PowerSDR
             }
         }
 
-        //===============================================================================
-        // ke9ns add Schedule ON/OFF (NOT USED AT THIS TIME)
-        private void ScheduleOn_CheckedChanged(object sender, EventArgs e)
-        {
-
-            try
-            {
-                dataGridView1["ScheduleOn", RIndex].Value = ScheduleOn.Checked; // ke9ns add put schedule ON/OFF in selected in field box
-                console.MemoryList.Save();
-
-            }
-            catch (Exception)
-            {
-
-            }
-
-
-
-            /*   try
-               {
-
-                   if (ScheduleOn.Checked == false)
-                   {
-                       if (DurationCount > 1)
-                       {
-                           LASTUTC = UTCNEW;
-                           DurationCount = 1; // to turn things off immediatly if you toggle on/off into off
-
-                       }
-                   }
-
-                   LASTUTC = 0;
-                   dataGridView1["ScheduleOn", RIndex].Value = ScheduleOn.Checked; // ke9ns add put schedule ON/OFF in selected in field box
-                   console.MemoryList.Save();
-               }
-               catch (Exception)
-               {
-
-               }
-
-               */
-        }
+     
 
         //===============================================================================
         // ke9ns add UTC version of start time
@@ -1047,6 +1092,7 @@ namespace PowerSDR
       <Recording>false</Recording>
       <Repeating>false</Repeating>
       <Repeatingm>false</Repeatingm>
+      <RepeatingD>false</RepeatingD> //.17
       <Extra>0</Extra>
 
 
@@ -1095,6 +1141,7 @@ namespace PowerSDR
                 ScheduleRepeat.Checked = (bool)dataGridView1["Repeating", RIndex].Value; // ke9ns add put schedule repeat in selected in field box
                 ScheduleRecord.Checked = (bool)dataGridView1["Recording", RIndex].Value; // ke9ns add put schedule recording in selected in field box
                 ScheduleRepeatm.Checked = (bool)dataGridView1["Repeatingm", RIndex].Value; // ke9ns add put schedule repeat in selected in field box
+                ScheduleRepeatD.Checked = (bool)dataGridView1["RepeatingD", RIndex].Value; // ke9ns add put schedule repeat in selected in field box //.17
 
             }
             catch (Exception)
@@ -1107,6 +1154,7 @@ namespace PowerSDR
                 ScheduleRepeat.Checked = false;
                 ScheduleRecord.Checked = false;
                 ScheduleRepeatm.Checked = false;
+                ScheduleRepeatD.Checked = false; //.17
             }
 
         } //ScheduleUpdate()
@@ -1213,7 +1261,8 @@ namespace PowerSDR
                         {
                             daycheck = 0;
 
-                            if (((bool)dataGridView1["Repeating", aa].Value == true) || ((bool)dataGridView1["Repeatingm", aa].Value == true)) // check only memories that the schedule is enabled
+                            if (((bool)dataGridView1["Repeating", aa].Value == true) || ((bool)dataGridView1["Repeatingm", aa].Value == true)
+                                || ((bool)dataGridView1["RepeatingD", aa].Value == true) || ((bool)dataGridView1["ScheduleOn", aa].Value == true)) // check only memories that the schedule is enabled .17
                             {
 
                                 //  Debug.WriteLine("Date and Time " + dataGridView1["StartDate", aa].Value);
@@ -1222,7 +1271,29 @@ namespace PowerSDR
 
 
                                 //-----------------------------------------------------------------------------
-                                // ke9ns check if Memory repeats every week 
+                                // ke9ns check if Memory ONE TIME ONLY .17
+                                if ((bool)dataGridView1["ScheduleOn", aa].Value == true) // check every week
+                                {
+                                    Debug.WriteLine("ONE TIME ONLY: " + DateTime.Now.DayOfWeek + " Day recorded: " + temp1.DayOfWeek);
+
+                                    daycheck = 1; // 
+
+                                   
+
+                                }
+
+                                //-----------------------------------------------------------------------------
+                                // ke9ns check if Memory repeats Daily .17
+                                if ((bool)dataGridView1["RepeatingD", aa].Value == true) // check every week
+                                {
+                                    Debug.WriteLine("Daily Enabled current day: " + DateTime.Now.DayOfWeek + " Day recorded: " + temp1.DayOfWeek);
+                                   
+                                        daycheck = 1; // every the day of week
+                                   
+                                }
+
+                                //-----------------------------------------------------------------------------
+                                // ke9ns check if Memory repeats Weekly
                                 if ((bool)dataGridView1["Repeating", aa].Value == true) // check every week
                                 {
                                     Debug.WriteLine("Weekly Enabled current day: " + DateTime.Now.DayOfWeek + " Day recorded: " + temp1.DayOfWeek);
@@ -1234,7 +1305,7 @@ namespace PowerSDR
                                 }
 
                                 //-------------------------------------------------------------------------------------------
-                                // ke9ns check if Memory repeats every month on the same day (like 3rd thursday) 
+                                // ke9ns check if Memory repeats Monthly on the same day (like 3rd thursday) 
                                 if ((bool)dataGridView1["Repeatingm", aa].Value == true) // check every week
                                 {
                                     Debug.WriteLine("Monthly Enabled current day: " + DateTime.Now.DayOfWeek + "Day recorded: " + temp1.DayOfWeek);
@@ -1459,6 +1530,12 @@ namespace PowerSDR
                                             {
                                                 AutoClosingMessageBox.Show("Scheduled Frequency Change has occured\n", "Scheduled Frequency change", 4000);
 
+                                            }
+
+                                            if ((bool)dataGridView1["ScheduleOn", aa].Value == true) // do this only after recording started
+                                            {
+                                                ScheduleOn.Checked = false;
+                                                dataGridView1["ScheduleOn", aa].Value = false; //.17
                                             }
 
                                             // check for audio recording
@@ -2455,7 +2532,8 @@ namespace PowerSDR
                     (int)ScheduleDurationTime.Value,            //duration = rec.duration; // ke9ns add  for scheduled freq change and optional recording
                     ScheduleRepeat.Checked,                     //repeating = rec.repeating;// ke9ns add  for scheduled freq change and optional recording
                     ScheduleRecord.Checked,                     //recording = rec.recording;// ke9ns add  for scheduled freq change and optional recording
-                    ScheduleRepeatm.Checked,                    //repeatingm = rec.repeatingm;// ke9ns add  for scheduled freq change and optional recording    
+                    ScheduleRepeatm.Checked,                    //repeatingm = rec.repeatingm;// ke9ns add  for scheduled freq change and optional recording
+                    ScheduleRepeatD.Checked,                    //repeatingD = rec.repeatingD;// ke9ns .17
                     (int)ScheduleExtra.Value                    //extra = rec.extra;// ke9ns add  for scheduled freq change and optional recording
 
                 ));
@@ -2596,6 +2674,8 @@ namespace PowerSDR
             public int Width { get; set; }
             public int DisplayIndex { get; set; }
         }
+
+      
 
     } // memoryform
 

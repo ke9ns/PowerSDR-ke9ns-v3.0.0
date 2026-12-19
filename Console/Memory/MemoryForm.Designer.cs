@@ -72,18 +72,6 @@ namespace PowerSDR
             this.MemName = new System.Windows.Forms.TextBox();
             this.ScheduleStartTimeUTC = new System.Windows.Forms.DateTimePicker();
             this.textBox9 = new System.Windows.Forms.TextBox();
-            this.MemoryRecordImport = new System.Windows.Forms.ButtonTS();
-            this.ScheduleOn = new System.Windows.Forms.CheckBoxTS();
-            this.buttonTS1 = new System.Windows.Forms.ButtonTS();
-            this.ScheduleRepeatm = new System.Windows.Forms.CheckBoxTS();
-            this.ScheduleDurationTime = new System.Windows.Forms.NumericUpDownTS();
-            this.ScheduleRecord = new System.Windows.Forms.CheckBoxTS();
-            this.ScheduleRepeat = new System.Windows.Forms.CheckBoxTS();
-            this.chkMemoryFormClose = new System.Windows.Forms.CheckBoxTS();
-            this.btnSelect = new System.Windows.Forms.ButtonTS();
-            this.btnMemoryRecordDelete = new System.Windows.Forms.ButtonTS();
-            this.btnMemoryRecordCopy = new System.Windows.Forms.ButtonTS();
-            this.MemoryRecordAdd = new System.Windows.Forms.ButtonTS();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.textBox3 = new System.Windows.Forms.TextBox();
             this.textBox2 = new System.Windows.Forms.TextBox();
@@ -91,11 +79,25 @@ namespace PowerSDR
             this.textBox7 = new System.Windows.Forms.TextBox();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.label1 = new System.Windows.Forms.Label();
+            this.ScheduleRepeat = new System.Windows.Forms.CheckBoxTS();
+            this.ScheduleRepeatD = new System.Windows.Forms.CheckBoxTS();
+            this.MemoryRecordImport = new System.Windows.Forms.ButtonTS();
+            this.ScheduleOn = new System.Windows.Forms.CheckBoxTS();
+            this.buttonTS1 = new System.Windows.Forms.ButtonTS();
             this.ScheduleExtra = new System.Windows.Forms.NumericUpDownTS();
+            this.ScheduleRepeatm = new System.Windows.Forms.CheckBoxTS();
             this.chkAlwaysOnTop = new System.Windows.Forms.CheckBoxTS();
+            this.ScheduleDurationTime = new System.Windows.Forms.NumericUpDownTS();
+            this.ScheduleRecord = new System.Windows.Forms.CheckBoxTS();
+            this.chkMemoryFormClose = new System.Windows.Forms.CheckBoxTS();
+            this.btnSelect = new System.Windows.Forms.ButtonTS();
+            this.btnMemoryRecordDelete = new System.Windows.Forms.ButtonTS();
+            this.btnMemoryRecordCopy = new System.Windows.Forms.ButtonTS();
+            this.MemoryRecordAdd = new System.Windows.Forms.ButtonTS();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ScheduleDurationTime)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.ScheduleExtra)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ScheduleDurationTime)).BeginInit();
             this.SuspendLayout();
             // 
             // dataGridView1
@@ -244,6 +246,96 @@ namespace PowerSDR
             this.textBox9.Text = "Start Time (UTC)";
             this.toolTip1.SetToolTip(this.textBox9, "Schedule Start Time to change Frequency and optionally record");
             // 
+            // textBox1
+            // 
+            this.textBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.textBox1.Location = new System.Drawing.Point(516, 480);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.textBox1.Size = new System.Drawing.Size(435, 68);
+            this.textBox1.TabIndex = 13;
+            this.textBox1.Text = resources.GetString("textBox1.Text");
+            // 
+            // textBox3
+            // 
+            this.textBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox3.Location = new System.Drawing.Point(516, 440);
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(435, 13);
+            this.textBox3.TabIndex = 15;
+            this.textBox3.Text = "Comments:";
+            // 
+            // textBox2
+            // 
+            this.textBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox2.Location = new System.Drawing.Point(516, 395);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(133, 13);
+            this.textBox2.TabIndex = 64;
+            this.textBox2.Text = "Frequency: (mhz)";
+            // 
+            // textBox5
+            // 
+            this.textBox5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.textBox5.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox5.Location = new System.Drawing.Point(655, 395);
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new System.Drawing.Size(163, 13);
+            this.textBox5.TabIndex = 65;
+            this.textBox5.Text = "Group:";
+            // 
+            // textBox7
+            // 
+            this.textBox7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.textBox7.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.textBox7.Location = new System.Drawing.Point(824, 395);
+            this.textBox7.Name = "textBox7";
+            this.textBox7.Size = new System.Drawing.Size(127, 13);
+            this.textBox7.TabIndex = 66;
+            this.textBox7.Text = "Name:";
+            // 
+            // openFileDialog1
+            // 
+            this.openFileDialog1.Filter = "WAV files (*.wav)|*.wav|All files (*.*)|*.*";
+            this.openFileDialog1.Multiselect = true;
+            // 
+            // label1
+            // 
+            this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(71, 437);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(107, 13);
+            this.label1.TabIndex = 77;
+            this.label1.Text = "Schedule Recording:";
+            // 
+            // ScheduleRepeat
+            // 
+            this.ScheduleRepeat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.ScheduleRepeat.Image = null;
+            this.ScheduleRepeat.Location = new System.Drawing.Point(146, 454);
+            this.ScheduleRepeat.Name = "ScheduleRepeat";
+            this.ScheduleRepeat.Size = new System.Drawing.Size(66, 23);
+            this.ScheduleRepeat.TabIndex = 22;
+            this.ScheduleRepeat.Text = "Weekly";
+            this.toolTip1.SetToolTip(this.ScheduleRepeat, "Check to Schedule recording once per Week.");
+            this.ScheduleRepeat.CheckedChanged += new System.EventHandler(this.ScheduleRepeat_CheckedChanged);
+            // 
+            // ScheduleRepeatD
+            // 
+            this.ScheduleRepeatD.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.ScheduleRepeatD.Image = null;
+            this.ScheduleRepeatD.Location = new System.Drawing.Point(84, 453);
+            this.ScheduleRepeatD.Name = "ScheduleRepeatD";
+            this.ScheduleRepeatD.Size = new System.Drawing.Size(56, 23);
+            this.ScheduleRepeatD.TabIndex = 76;
+            this.ScheduleRepeatD.Text = "Daily";
+            this.toolTip1.SetToolTip(this.ScheduleRepeatD, "Check to Schedule every Day.\r\nCheck Record on Schedule to Record\r\n.");
+            this.ScheduleRepeatD.CheckedChanged += new System.EventHandler(this.ScheduleRepeatD_CheckedChanged);
+            // 
             // MemoryRecordImport
             // 
             this.MemoryRecordImport.AllowDrop = true;
@@ -262,14 +354,14 @@ namespace PowerSDR
             // 
             this.ScheduleOn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.ScheduleOn.Image = null;
-            this.ScheduleOn.Location = new System.Drawing.Point(12, 466);
+            this.ScheduleOn.Location = new System.Drawing.Point(23, 454);
             this.ScheduleOn.Name = "ScheduleOn";
-            this.ScheduleOn.Size = new System.Drawing.Size(136, 23);
+            this.ScheduleOn.Size = new System.Drawing.Size(55, 23);
             this.ScheduleOn.TabIndex = 62;
-            this.ScheduleOn.Text = "scanner skip memory";
-            this.toolTip1.SetToolTip(this.ScheduleOn, "Check box to ignore (Skip) this memory from any Scanner operations");
+            this.ScheduleOn.Text = "Once";
+            this.toolTip1.SetToolTip(this.ScheduleOn, "Check box and set Date and Time to Jump to Frequency one time\r\nCheck the Record o" +
+        "n Schedule\" to record this one time");
             this.ScheduleOn.UseCompatibleTextRendering = true;
-            this.ScheduleOn.Visible = false;
             this.ScheduleOn.CheckedChanged += new System.EventHandler(this.ScheduleOn_CheckedChanged);
             // 
             // buttonTS1
@@ -285,18 +377,58 @@ namespace PowerSDR
             this.buttonTS1.UseVisualStyleBackColor = true;
             this.buttonTS1.Click += new System.EventHandler(this.buttonTS1_Click);
             // 
+            // ScheduleExtra
+            // 
+            this.ScheduleExtra.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.ScheduleExtra.Increment = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.ScheduleExtra.Location = new System.Drawing.Point(447, 492);
+            this.ScheduleExtra.Maximum = new decimal(new int[] {
+            120,
+            0,
+            0,
+            0});
+            this.ScheduleExtra.Minimum = new decimal(new int[] {
+            0,
+            0,
+            0,
+            0});
+            this.ScheduleExtra.Name = "ScheduleExtra";
+            this.ScheduleExtra.Size = new System.Drawing.Size(56, 20);
+            this.ScheduleExtra.TabIndex = 71;
+            this.ScheduleExtra.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
+            this.ScheduleExtra.Visible = false;
+            // 
             // ScheduleRepeatm
             // 
             this.ScheduleRepeatm.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.ScheduleRepeatm.Image = null;
-            this.ScheduleRepeatm.Location = new System.Drawing.Point(124, 438);
+            this.ScheduleRepeatm.Location = new System.Drawing.Point(146, 479);
             this.ScheduleRepeatm.Name = "ScheduleRepeatm";
-            this.ScheduleRepeatm.Size = new System.Drawing.Size(116, 23);
+            this.ScheduleRepeatm.Size = new System.Drawing.Size(70, 23);
             this.ScheduleRepeatm.TabIndex = 70;
-            this.ScheduleRepeatm.Text = "Schedule Monthly";
-            this.toolTip1.SetToolTip(this.ScheduleRepeatm, "Check to Schedule every Month. \r\nWill auto check for Last Week of the month. \r\n\r\n" +
-        "Turn Both off to turn of Memory Schedule.");
+            this.ScheduleRepeatm.Text = "Monthly";
+            this.toolTip1.SetToolTip(this.ScheduleRepeatm, "Check to Schedule recording once per Month. \r\nWill auto check for Last Week of th" +
+        "e month. \r\n\r\n");
             this.ScheduleRepeatm.CheckedChanged += new System.EventHandler(this.ScheduleRepeatm_CheckedChanged);
+            // 
+            // chkAlwaysOnTop
+            // 
+            this.chkAlwaysOnTop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.chkAlwaysOnTop.Image = null;
+            this.chkAlwaysOnTop.Location = new System.Drawing.Point(347, 516);
+            this.chkAlwaysOnTop.Name = "chkAlwaysOnTop";
+            this.chkAlwaysOnTop.Size = new System.Drawing.Size(79, 36);
+            this.chkAlwaysOnTop.TabIndex = 59;
+            this.chkAlwaysOnTop.Text = "Always On Top";
+            this.chkAlwaysOnTop.CheckedChanged += new System.EventHandler(this.chkAlwaysOnTop_CheckedChanged);
             // 
             // ScheduleDurationTime
             // 
@@ -339,18 +471,6 @@ namespace PowerSDR
             this.ScheduleRecord.Text = "Record on Schedule";
             this.toolTip1.SetToolTip(this.ScheduleRecord, "Check to record audio at scheduled time for the set Duration");
             this.ScheduleRecord.CheckedChanged += new System.EventHandler(this.ScheduleRecord_CheckedChanged);
-            // 
-            // ScheduleRepeat
-            // 
-            this.ScheduleRepeat.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.ScheduleRepeat.Image = null;
-            this.ScheduleRepeat.Location = new System.Drawing.Point(12, 437);
-            this.ScheduleRepeat.Name = "ScheduleRepeat";
-            this.ScheduleRepeat.Size = new System.Drawing.Size(116, 23);
-            this.ScheduleRepeat.TabIndex = 22;
-            this.ScheduleRepeat.Text = "Schedule Weekly";
-            this.toolTip1.SetToolTip(this.ScheduleRepeat, "Check to Schedule every Week.\r\nTurn Both off to turn of Memory Schedule.");
-            this.ScheduleRepeat.CheckedChanged += new System.EventHandler(this.ScheduleRepeat_CheckedChanged);
             // 
             // chkMemoryFormClose
             // 
@@ -420,107 +540,14 @@ namespace PowerSDR
             this.MemoryRecordAdd.DragDrop += new System.Windows.Forms.DragEventHandler(this.MemoryRecordAdd_DragDrop);
             this.MemoryRecordAdd.DragEnter += new System.Windows.Forms.DragEventHandler(this.MemoryRecordAdd_DragEnter);
             // 
-            // textBox1
-            // 
-            this.textBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox1.Location = new System.Drawing.Point(516, 480);
-            this.textBox1.Multiline = true;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textBox1.Size = new System.Drawing.Size(435, 68);
-            this.textBox1.TabIndex = 13;
-            this.textBox1.Text = resources.GetString("textBox1.Text");
-            // 
-            // textBox3
-            // 
-            this.textBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textBox3.Location = new System.Drawing.Point(516, 440);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(435, 13);
-            this.textBox3.TabIndex = 15;
-            this.textBox3.Text = "Comments:";
-            // 
-            // textBox2
-            // 
-            this.textBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textBox2.Location = new System.Drawing.Point(516, 395);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(133, 13);
-            this.textBox2.TabIndex = 64;
-            this.textBox2.Text = "Frequency: (mhz)";
-            // 
-            // textBox5
-            // 
-            this.textBox5.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox5.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textBox5.Location = new System.Drawing.Point(655, 395);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(163, 13);
-            this.textBox5.TabIndex = 65;
-            this.textBox5.Text = "Group:";
-            // 
-            // textBox7
-            // 
-            this.textBox7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.textBox7.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.textBox7.Location = new System.Drawing.Point(824, 395);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(127, 13);
-            this.textBox7.TabIndex = 66;
-            this.textBox7.Text = "Name:";
-            // 
-            // openFileDialog1
-            // 
-            this.openFileDialog1.Filter = "WAV files (*.wav)|*.wav|All files (*.*)|*.*";
-            this.openFileDialog1.Multiselect = true;
-            // 
-            // ScheduleExtra
-            // 
-            this.ScheduleExtra.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.ScheduleExtra.Increment = new decimal(new int[] {
-            5,
-            0,
-            0,
-            0});
-            this.ScheduleExtra.Location = new System.Drawing.Point(447, 492);
-            this.ScheduleExtra.Maximum = new decimal(new int[] {
-            120,
-            0,
-            0,
-            0});
-            this.ScheduleExtra.Minimum = new decimal(new int[] {
-            0,
-            0,
-            0,
-            0});
-            this.ScheduleExtra.Name = "ScheduleExtra";
-            this.ScheduleExtra.Size = new System.Drawing.Size(56, 20);
-            this.ScheduleExtra.TabIndex = 71;
-            this.ScheduleExtra.Value = new decimal(new int[] {
-            30,
-            0,
-            0,
-            0});
-            this.ScheduleExtra.Visible = false;
-            // 
-            // chkAlwaysOnTop
-            // 
-            this.chkAlwaysOnTop.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.chkAlwaysOnTop.Image = null;
-            this.chkAlwaysOnTop.Location = new System.Drawing.Point(347, 516);
-            this.chkAlwaysOnTop.Name = "chkAlwaysOnTop";
-            this.chkAlwaysOnTop.Size = new System.Drawing.Size(79, 36);
-            this.chkAlwaysOnTop.TabIndex = 59;
-            this.chkAlwaysOnTop.Text = "Always On Top";
-            this.chkAlwaysOnTop.CheckedChanged += new System.EventHandler(this.chkAlwaysOnTop_CheckedChanged);
-            // 
             // MemoryForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(975, 558);
+            this.Controls.Add(this.ScheduleRepeat);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.ScheduleRepeatD);
             this.Controls.Add(this.MemoryRecordImport);
             this.Controls.Add(this.ScheduleOn);
             this.Controls.Add(this.textBox9);
@@ -540,7 +567,6 @@ namespace PowerSDR
             this.Controls.Add(this.chkAlwaysOnTop);
             this.Controls.Add(this.ScheduleDurationTime);
             this.Controls.Add(this.ScheduleRecord);
-            this.Controls.Add(this.ScheduleRepeat);
             this.Controls.Add(this.textBox8);
             this.Controls.Add(this.textBox6);
             this.Controls.Add(this.textBox4);
@@ -562,8 +588,8 @@ namespace PowerSDR
             this.Load += new System.EventHandler(this.MemoryForm_Load);
             this.MouseEnter += new System.EventHandler(this.MemoryForm_MouseEnter);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.ScheduleDurationTime)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ScheduleExtra)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ScheduleDurationTime)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -606,6 +632,8 @@ namespace PowerSDR
         private System.Windows.Forms.TextBox textBox9;
         public System.Windows.Forms.CheckBoxTS chkAlwaysOnTop;
         public System.Windows.Forms.ButtonTS MemoryRecordImport;
+        private System.Windows.Forms.CheckBoxTS ScheduleRepeatD;
+        private System.Windows.Forms.Label label1;
     } //memoryform
 
 } //PowerSDR
