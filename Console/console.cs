@@ -60371,6 +60371,12 @@ namespace PowerSDR
                     DttSP.SetThreadProcessingMode(1, 2);
                 } // TX
             } // not full duplex mode
+            else if (tx) //.18 to fix the pan in FDX mode 
+            {
+                DttSP.FlushAllBufs(1, true);              // same two calls the non-FDX key-down makes
+                DttSP.SetThreadProcessingMode(1, 2);      // restart the DttSP TX thread that key-up stopped
+
+            }
 
             /*if (tx)
             {

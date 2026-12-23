@@ -8,6 +8,7 @@ namespace PowerSDR
         private static readonly WdspReceiver main = new WdspReceiver(0);
         private static readonly WdspReceiver sub = new WdspReceiver(1);
         private static readonly WdspReceiver rx2 = new WdspReceiver(2);
+        private static readonly WdspTransmitter txa = new WdspTransmitter(); // WDSP TX channel 3 (opt-in)
         private static readonly WdspRxTransition mainTransition = new WdspRxTransition();
         private static readonly WdspRxTransition rx2Transition = new WdspRxTransition();
         private static bool rx2TransitionMuted;
@@ -63,6 +64,22 @@ namespace PowerSDR
         }
         internal static void Register(DSP value) { receivers = value; }
         private static readonly object preparationLock = new object();
+        private static int lastPrepCount, lastPrepRate;
+
+        /// <summary>Switch WDSP transmit on/off at run time (PureSignal tab tick box). Call from the UI thread while not transmitting.</summary>
+        internal static void SetWdspTransmit(bool on)
+        {
+            WdspTransmitter.SetRequested(on);
+            DSP dsp = receivers;
+            if (on && dsp != null && lastPrepCount > 0 && lastPrepRate > 0)
+            {
+                lock (preparationLock)
+                {
+                    try { txa.Prepare(dsp.GetDSPTX(0), lastPrepCount, lastPrepRate); }
+                    catch (Exception ex) { System.Diagnostics.Debug.WriteLine("WDSP TX prepare failed: " + ex.Message); }
+                }
+            }
+        }
         private static bool wisdomLoaded;
         internal static void PrepareForAudio(int count, int rate, string profileDirectory)
         { PrepareForAudio(count, rate, profileDirectory, delegate(string stage) { }); }
@@ -71,6 +88,7 @@ namespace PowerSDR
         {
             DSP dsp = receivers;
             if (!requested || dsp == null || count <= 0 || rate <= 0) return;
+            lastPrepCount = count; lastPrepRate = rate;
             lock (preparationLock)
             {
                 mainTransition.Release(0);
@@ -101,6 +119,11 @@ namespace PowerSDR
                 {
                     progress("Preparing RX2 FFT plans and DSP...");
                     rx2.Prepare(dsp.GetDSPRX(1, 0), count, rate);
+                }
+                if (WdspTransmitter.Requested)
+                {
+                    progress("Preparing TX FFT plans and DSP...");
+                    txa.Prepare(dsp.GetDSPTX(0), count, rate);
                 }
                 if (cache == null) return;
                 try
@@ -177,10 +200,27 @@ namespace PowerSDR
             if (input == null || output == null) return;
             float** ins = (float**)input;
             float** outs = (float**)output;
+            // Stage 1 WDSP TX: overwrites the DttSP transmit pair (outs[2], outs[3])
+            // only when it succeeds; otherwise DttSP's output is left as is.
+            ProcessTransmit(ins, outs, count, receiving);
+            // PureSignal (opt-in, see PureSignal.cs): needs the final TX I/Q and RX1 raw I/Q.
+            if (PureSignal.Enabled && receivers != null)
+                PureSignal.Process(receivers.GetDSPTX(0), ins, outs, count, receiving, txa.IsRunning);
+            // PureSignal feasibility diagnostic (opt-in, measures only; see PsDiag.cs).
+            if (PsDiag.Enabled) PsDiag.Process(ins, outs, count, receiving);
+            // RX/TX audio-path diagnostic (opt-in: ENABLE_RXTX_DIAG.txt in the program folder). Logs about once a second while keyed.
+            if (RxTxDiagOn) RxTxDiag(ins, outs, count, receiving);
             // RX2 has its own IQ and audio pair. Keep it on WDSP during TX
             // only when the user's RX2 monitoring option permits it.
             if (receiving || !Audio.RX2AutoMuteTX)
                 ProcessPhysicalRx2(ins[4], ins[5], outs[4], outs[5], count);
+            // PureSignal: in Full Duplex RX1 carries only the radio's internal copy of our own transmit signal.
+            // Do not play it unless the user has turned MON on.
+            if (!receiving && PureSignal.On && !PureSignal.MonitorOn && count > 0)
+            {
+                if (outs[0] != null) for (int i = 0; i < count; i++) outs[0][i] = 0.0f;
+                if (outs[1] != null) for (int i = 0; i < count; i++) outs[1][i] = 0.0f;
+            }
             if (!receiving) return;
             DiversitySettings d = diversity;
             if (requested && d.Enabled && count > 0 && ins[0] != null && ins[1] != null &&
@@ -200,6 +240,48 @@ namespace PowerSDR
             }
             else ProcessPair(ins[0], ins[1], outs[0], outs[1], count);
             // Never overwrite pair 2/3: that is the transmitter stream.
+        }
+
+        private static readonly bool RxTxDiagOn = System.IO.File.Exists(
+            System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "ENABLE_RXTX_DIAG.txt"));
+        private static int rxTxDiagBlocks, rxTxDiagKeyCount;
+        private static bool rxTxDiagWasKeyed;
+
+        private static double DiagRms(float* p, int n)
+        {
+            if (p == null || n <= 0) return -999.0;
+            double e = 0.0;
+            for (int i = 0; i < n; i++) e += (double)p[i] * p[i];
+            e = Math.Sqrt(e / n);
+            return e > 1e-9 ? 20.0 * Math.Log10(e) : -999.0;
+        }
+
+        private static void RxTxDiag(float** ins, float** outs, int count, bool receiving)
+        {
+            try
+            {
+                if (receiving) { rxTxDiagWasKeyed = false; return; }
+                if (!rxTxDiagWasKeyed) { rxTxDiagWasKeyed = true; rxTxDiagBlocks = 0; rxTxDiagKeyCount++; }
+                if (rxTxDiagBlocks++ % 100 != 0) return;
+                System.Diagnostics.Debug.WriteLine("RXTXDIAG key#" + rxTxDiagKeyCount + " blk=" + rxTxDiagBlocks +
+                    " dBFS rms: RX1in=" + DiagRms(ins[0], count).ToString("F1") + " RX2in=" + DiagRms(ins[4], count).ToString("F1") +
+                    " TXsrc=" + DiagRms(ins[2], count).ToString("F1") +
+                    " | RX1out=" + DiagRms(outs[0], count).ToString("F1") + " RX2out=" + DiagRms(outs[4], count).ToString("F1") +
+                    " TXout=" + DiagRms(outs[2], count).ToString("F1") +
+                    " | RX2AutoMuteTX=" + Audio.RX2AutoMuteTX + " PSenabled=" + PureSignal.Enabled);
+            }
+            catch { }
+        }
+
+        private static void ProcessTransmit(float** ins, float** outs, int count, bool receiving)
+        {
+            if (!WdspTransmitter.Requested) return;
+            if (receiving) { txa.EndTransmit(); return; }
+            DSP dsp = receivers;
+            if (dsp == null || count <= 0 || ins[2] == null || outs[2] == null || outs[3] == null) return;
+            // ins[2] is the microphone / TX source (mono, left) after Audio.cs pre-processing
+            // (mic gain, VAC mix, test signals). DttSP has already run on it this block.
+            txa.Process(dsp.GetDSPTX(0), ins[2], outs[2], outs[3], count);
         }
 
         private static void ProcessPhysicalRx2(float* il, float* ir, float* ol, float* oright, int count)

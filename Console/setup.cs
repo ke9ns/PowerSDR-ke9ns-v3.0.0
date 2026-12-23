@@ -188,6 +188,7 @@ namespace PowerSDR
             comboCATstopbits.Text = "1";
             comboCATRigType.Text = "PowerSDR";
 
+            InitPureSignalTab();            // PureSignal tab (Setup.PureSignal.cs) - must exist before GetOptions()
             GetOptions();
 
             if (comboDSPPhoneRXBuf.SelectedIndex < 0 || comboDSPPhoneRXBuf.SelectedIndex >= comboDSPPhoneRXBuf.Items.Count)

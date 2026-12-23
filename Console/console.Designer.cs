@@ -5739,6 +5739,7 @@ namespace PowerSDR
             // 
             resources.ApplyResources(this.grpVFOBetween, "grpVFOBetween");
             this.grpVFOBetween.BackColor = System.Drawing.Color.Transparent;
+            this.grpVFOBetween.Controls.Add(this.chkFullDuplex);
             this.grpVFOBetween.Controls.Add(this.buttonbs);
             this.grpVFOBetween.Controls.Add(this.chkBoxBS);
             this.grpVFOBetween.Controls.Add(this.labelTS5);
@@ -5746,7 +5747,6 @@ namespace PowerSDR
             this.grpVFOBetween.Controls.Add(this.regBox);
             this.grpVFOBetween.Controls.Add(this.lblTuneStep);
             this.grpVFOBetween.Controls.Add(this.chkVFOSync);
-            this.grpVFOBetween.Controls.Add(this.chkFullDuplex);
             this.grpVFOBetween.Controls.Add(this.btnTuneStepChangeLarger);
             this.grpVFOBetween.Controls.Add(this.btnTuneStepChangeSmaller);
             this.grpVFOBetween.Controls.Add(this.chkVFOLock);
